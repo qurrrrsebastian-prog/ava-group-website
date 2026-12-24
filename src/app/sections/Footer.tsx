@@ -1,6 +1,6 @@
 'use client'
 
-import { ExternalLink, Github, Linkedin, Mail, Phone } from 'lucide-react'
+import { ExternalLink, Github, Linkedin, Mail } from 'lucide-react'
 
 const QUICK_LINKS = [
   { label: 'Beranda', href: '#home' },
@@ -11,11 +11,6 @@ const QUICK_LINKS = [
 ]
 
 const SOCIALS = [
-  {
-    label: 'WhatsApp',
-    href: 'https://wa.me/6285219662910',
-    icon: Phone,
-  },
   {
     label: 'LinkedIn',
     href: 'https://linkedin.com/in/avatarputrasigit',
@@ -42,7 +37,7 @@ export default function Footer() {
               className="h-8 w-auto"
             />
             <p className="mt-4 max-w-xs text-sm text-ava-muted">
-              Student-led AI &amp; Technology Collective
+              Avatar Putra Sigit
             </p>
           </div>
 
@@ -96,13 +91,13 @@ export default function Footer() {
         {/* Row 3 */}
         <div className="flex flex-col items-center justify-between gap-3 text-center md:flex-row md:text-left">
           <p className="text-[13px] text-ava-subtle">
-            © 2026 AVA.Group. All rights reserved.
+            © 2026 Avatar Putra Sigit
           </p>
           <p className="text-[13px] text-ava-subtle">
-            Made with passion in Jakarta, Indonesia 🇮🇩
+            Jakarta, Indonesia
           </p>
           <p className="text-[13px] text-ava-blue">
-            Built by students. Powered by AI.
+            Dibangun bersama Claude dan GPT.
           </p>
         </div>
       </div>

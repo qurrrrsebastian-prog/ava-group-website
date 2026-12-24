@@ -13,27 +13,27 @@ interface Service {
 const SERVICES: Service[] = [
   {
     icon: Code,
-    title: 'Web Development',
-    desc: 'Landing page, company profile, admin dashboard, hingga web application — kami build dengan teknologi modern dan desain yang conversion-focused.',
-    tags: ['Next.js', 'React', 'Tailwind', 'Streamlit'],
-  },
-  {
-    icon: Brain,
-    title: 'AI Solutions',
-    desc: 'Chatbot, document Q&A, sentiment analysis, automation pipeline — AI yang practical, measurable, dan solve real problems.',
-    tags: ['LangChain', 'ChromaDB', 'Groq API', 'scikit-learn'],
-  },
-  {
-    icon: TrendingUp,
-    title: 'Digital Marketing',
-    desc: 'Google Ads, Meta Ads, SEO, content strategy — data-driven marketing yang fokus pada ROI, bukan vanity metrics.',
-    tags: ['Google Ads', 'Meta Ads', 'SEO', 'Analytics'],
+    title: 'Sistem Bisnis',
+    desc: 'Stok, penjualan, dan keuangan dalam satu sistem, disusun dari cara kerja tim Anda.',
+    tags: ['Laravel', 'Filament', 'MySQL'],
   },
   {
     icon: Palette,
-    title: 'Branding & Design',
-    desc: 'Logo, visual identity, UI/UX design — brand yang consistent, memorable, dan resonate dengan target audience Anda.',
-    tags: ['UI/UX', 'Visual Identity', 'Logo Design'],
+    title: 'Website',
+    desc: 'Profil perusahaan, landing page, dan aplikasi web.',
+    tags: ['Next.js', 'Tailwind'],
+  },
+  {
+    icon: Brain,
+    title: 'Otomasi dengan AI',
+    desc: 'Tanya jawab dokumen, pengolahan teks, dan tugas berulang.',
+    tags: ['Claude', 'GPT', 'Python'],
+  },
+  {
+    icon: TrendingUp,
+    title: 'Pelacakan Lead',
+    desc: 'Pencatatan prospek dari Google Ads lewat WhatsApp dan formulir.',
+    tags: ['Google Ads', 'WhatsApp'],
   },
 ]
 
@@ -46,13 +46,13 @@ export default function Services() {
       <div className="mx-auto max-w-[1280px] px-6">
         <ScrollReveal className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ava-cyan">
-            Layanan Kami
+            Layanan
           </span>
           <h2 className="mt-3 text-[30px] font-bold leading-tight text-ava-text sm:text-[36px] lg:text-[40px]">
-            Apa yang Kami Lakukan?
+            Yang bisa saya bantu
           </h2>
           <p className="mt-4 text-[16px] text-ava-muted sm:text-[18px]">
-            Solusi teknologi end-to-end untuk bisnis Anda.
+            Dimulai dari masalahnya, bukan dari teknologinya.
           </p>
         </ScrollReveal>
 

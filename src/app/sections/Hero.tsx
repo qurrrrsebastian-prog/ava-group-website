@@ -65,7 +65,7 @@ export default function Hero() {
           >
             <span className="h-2 w-2 rounded-full bg-ava-cyan" />
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ava-cyan">
-              Student-Led Tech Collective
+              Avatar Putra Sigit
             </span>
           </motion.div>
 
@@ -75,9 +75,9 @@ export default function Hero() {
             transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
             className="mt-6 text-[34px] font-extrabold leading-[1.1] text-ava-text sm:text-[48px] md:text-[56px] lg:text-[64px]"
           >
-            Built by Students.
+            Satu orang.
             <br />
-            Powered by{' '}
+            Dipercepat{' '}
             <span className="bg-gradient-to-r from-ava-blue to-ava-cyan bg-clip-text text-transparent">
               AI
             </span>
@@ -90,9 +90,8 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: EASE, delay: 0.2 }}
             className="mt-6 max-w-[520px] text-[16px] leading-relaxed text-ava-muted sm:text-[18px]"
           >
-            AVA.Group adalah student-led tech collective yang membangun solusi
-            AI, website, dan digital marketing untuk UMKM dan corporate
-            Indonesia.
+            Saya mempelajari cara kerja bisnis Anda, menyusun aturannya, lalu
+            membangun sistemnya bersama Claude dan GPT.
           </motion.p>
 
           <motion.div
@@ -111,7 +110,7 @@ export default function Hero() {
               href="#contact"
               className="rounded-full border border-ava-border bg-transparent px-8 py-3.5 text-center font-semibold text-ava-text transition-all hover:border-ava-blue hover:text-ava-blue"
             >
-              Hubungi Kami
+              Hubungi Saya
             </a>
           </motion.div>
 
@@ -121,11 +120,11 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.45 }}
             className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ava-subtle"
           >
-            <span>✓ 19+ Projects Built</span>
+            <span>Sistem bisnis</span>
             <span>·</span>
-            <span>✓ 1 Enterprise Client</span>
+            <span>Website</span>
             <span>·</span>
-            <span>✓ Founded March 2026</span>
+            <span>Otomasi dengan AI</span>
           </motion.div>
         </div>
       </div>

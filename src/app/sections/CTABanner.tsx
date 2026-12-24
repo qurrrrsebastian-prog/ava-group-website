@@ -21,8 +21,7 @@ export default function CTABanner() {
           Punya Ide Project?
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-[18px] text-ava-muted">
-          Mari wujudkan bersama AVA.Group. Konsultasi gratis untuk diskusi
-          project Anda.
+          Ceritakan masalahnya dulu. Kita lihat apa yang perlu dibangun.
         </p>
         <a
           href="#contact"

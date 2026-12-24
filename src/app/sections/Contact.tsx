@@ -8,15 +8,14 @@ import {
   Github,
   Linkedin,
   Mail,
-  Phone,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
 
 const PROJECT_TYPES = [
-  'Website Development',
-  'AI Solution',
-  'Digital Marketing',
-  'Branding',
+  'Sistem Bisnis',
+  'Website',
+  'Otomasi AI',
+  'Pelacakan Lead',
   'Lainnya',
 ]
 
@@ -26,12 +25,6 @@ const CONTACT_INFO = [
     label: 'Email',
     value: 'putraavaar@gmail.com',
     href: 'mailto:putraavaar@gmail.com',
-  },
-  {
-    icon: Phone,
-    label: 'WhatsApp',
-    value: '0852 1966 2910',
-    href: 'https://wa.me/6285219662910',
   },
   {
     icon: Linkedin,
@@ -59,8 +52,19 @@ export default function Contact() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
+    const data = new FormData(form)
+    const subject = `${data.get('type')} dari ${data.get('name')}`
+    const body = [
+      `Nama: ${data.get('name')}`,
+      `Email: ${data.get('email')}`,
+      `Perusahaan: ${data.get('company') || '-'}`,
+      '',
+      `${data.get('message')}`,
+    ].join('\n')
+    window.location.href = `mailto:putraavaar@gmail.com?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`
     setToast(true)
-    form.reset()
     setTimeout(() => setToast(false), 4000)
   }
 
@@ -69,13 +73,13 @@ export default function Contact() {
       <div className="mx-auto max-w-[1280px] px-6">
         <ScrollReveal className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ava-cyan">
-            Kontak Kami
+            Kontak
           </span>
           <h2 className="mt-3 text-[30px] font-bold leading-tight text-ava-text sm:text-[36px] lg:text-[40px]">
-            Mari Berkolaborasi
+            Mari bicara
           </h2>
           <p className="mt-4 text-[16px] text-ava-muted sm:text-[18px]">
-            Punya project atau ide? Kami siap dengar.
+            Punya project atau ide? Ceritakan di sini.
           </p>
         </ScrollReveal>
 
@@ -149,7 +153,7 @@ export default function Contact() {
                 type="submit"
                 className="mt-6 h-[52px] w-full rounded-xl bg-ava-blue font-semibold text-white transition-all hover:bg-blue-400 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]"
               >
-                Kirim Pesan
+                Tulis Email
               </button>
             </form>
           </ScrollReveal>
@@ -185,10 +189,6 @@ export default function Contact() {
                 )
               })}
 
-              <p className="mt-2 text-sm italic text-ava-subtle">
-                Kami juga aktif di kampus Universitas Budi Luhur — kalau Anda di
-                Jakarta, bisa kopi darat! ☕
-              </p>
             </div>
           </ScrollReveal>
         </div>
@@ -205,7 +205,7 @@ export default function Contact() {
           >
             <CheckCircle2 className="text-ava-success" size={22} />
             <p className="text-sm text-ava-text">
-              Pesan terkirim! Kami akan balas dalam 1-2 hari kerja.
+              Aplikasi email Anda dibuka. Tekan kirim di sana.
             </p>
           </motion.div>
         )}

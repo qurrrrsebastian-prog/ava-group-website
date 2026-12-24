@@ -5,14 +5,13 @@ import { ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import ScrollReveal from '../components/ScrollReveal'
 
-type Category = 'AI/ML' | 'Data' | 'Web' | 'Marketing'
+type Category = 'AI/ML' | 'Data' | 'Web'
 
 interface Project {
   name: string
   category: Category
   desc: string
   tech: string[]
-  demoUrl?: string
   repoUrl: string
 }
 
@@ -20,92 +19,56 @@ const GITHUB = 'https://github.com/qurrrrsebastian-prog'
 
 const PROJECTS: Project[] = [
   {
-    name: 'Jakarta Rental Dashboard',
-    category: 'Data',
-    desc: 'Dashboard analisis harga sewa 800+ apartemen Jakarta.',
-    tech: ['Streamlit', 'Pandas', 'Plotly'],
-    demoUrl:
-      'https://qurrrrsebastian-prog-jakarta-rental-dashboard-app.streamlit.app',
-    repoUrl: GITHUB,
-  },
-  {
-    name: 'Google Ads ROI Calculator',
-    category: 'Marketing',
-    desc: 'Kalkulator ROI dengan 3 skenario & break-even analysis.',
-    tech: ['Streamlit', 'Pandas'],
-    repoUrl: GITHUB,
-  },
-  {
-    name: 'B2B Customer Segmentation',
-    category: 'AI/ML',
-    desc: 'K-Means clustering untuk segmentasi klien B2B.',
-    tech: ['Streamlit', 'scikit-learn'],
-    repoUrl: GITHUB,
-  },
-  {
-    name: 'RAG Document Q&A',
-    category: 'AI/ML',
-    desc: 'Enterprise document search dengan AI & source attribution.',
-    tech: ['LangChain', 'ChromaDB', 'Groq'],
-    demoUrl:
-      'https://qurrrrsebastian-prog-rag-document-qa-app-mox4my.streamlit.app',
-    repoUrl: GITHUB,
-  },
-  {
-    name: 'Multi-Agent Research',
-    category: 'AI/ML',
-    desc: '3-agent pipeline: Researcher → Writer → Editor.',
-    tech: ['LangChain', 'Gemini'],
-    demoUrl:
-      'https://qurrrrsebastian-prog-multi-agent-research-app-2shdkz.streamlit.app',
-    repoUrl: GITHUB,
-  },
-  {
-    name: 'Autonomous Job Research',
-    category: 'AI/ML',
-    desc: 'AI agent pencarian kerja multi-platform + skill matching.',
-    tech: ['DuckDuckGo', 'LangChain'],
-    demoUrl:
-      'https://qurrrrsebastian-prog-autonomous-web-research-app-ocdfsh.streamlit.app',
-    repoUrl: GITHUB,
-  },
-  {
-    name: 'AI Email Auto-Responder',
-    category: 'AI/ML',
-    desc: 'AI baca & balas email profesional dalam Bahasa Indonesia.',
-    tech: ['Groq API', 'TextBlob'],
-    demoUrl:
-      'https://qurrrrsebastian-prog-ai-email-auto-responder-app-uvopvk.streamlit.app',
-    repoUrl: GITHUB,
-  },
-  {
-    name: 'Smart Water IoT Dashboard',
-    category: 'Data',
-    desc: 'Real-time monitoring kualitas air dengan anomaly detection.',
-    tech: ['Streamlit', 'SQLite'],
-    demoUrl:
-      'https://qurrrrsebastian-prog-smart-water-iot-dashboard-app-tzlyp0.streamlit.app',
-    repoUrl: GITHUB,
+    name: 'ERP Distributor Alat Kesehatan',
+    category: 'Web',
+    desc: 'Studi kasus sistem stok, penjualan, dan keuangan yang dipakai setiap hari.',
+    tech: ['Laravel', 'Filament', 'MySQL'],
+    repoUrl: `${GITHUB}/wbs-erp-case-study`,
   },
   {
     name: 'Enterprise RAG with RBAC',
     category: 'AI/ML',
-    desc: 'RAG enterprise dengan Role-Based Access Control.',
-    tech: ['LangChain', 'ChromaDB'],
-    demoUrl:
-      'https://qurrrrsebastian-prog-enterprise-rag-rbac-app-21foi1.streamlit.app',
-    repoUrl: GITHUB,
+    desc: 'Tanya jawab dokumen yang jawabannya mengikuti peran pengguna.',
+    tech: ['Python', 'Groq'],
+    repoUrl: `${GITHUB}/enterprise-rag-rbac`,
+  },
+  {
+    name: 'Text-to-SQL Agent',
+    category: 'AI/ML',
+    desc: 'Pertanyaan bahasa sehari-hari diubah menjadi kueri SQL.',
+    tech: ['LangChain', 'SQLite'],
+    repoUrl: `${GITHUB}/text-to-sql-agent`,
+  },
+  {
+    name: 'Multi-Agent Research',
+    category: 'AI/ML',
+    desc: 'Agen peneliti, penulis, dan editor yang bekerja berurutan.',
+    tech: ['LangChain', 'Groq'],
+    repoUrl: `${GITHUB}/multi-agent-research`,
+  },
+  {
+    name: 'Registrasi Seminar',
+    category: 'Web',
+    desc: 'Proyek kuliah: pendaftaran, tiket QR, absensi, dan sertifikat.',
+    tech: ['Laravel', 'MySQL'],
+    repoUrl: `${GITHUB}/seminar-laravel`,
+  },
+  {
+    name: 'Jakarta Rental Dashboard',
+    category: 'Data',
+    desc: 'Dasbor analisis harga sewa dengan data contoh.',
+    tech: ['Streamlit', 'Plotly'],
+    repoUrl: `${GITHUB}/jakarta-rental-dashboard`,
   },
 ]
 
-const FILTERS = ['Semua', 'AI/ML', 'Data', 'Web', 'Marketing'] as const
+const FILTERS = ['Semua', 'AI/ML', 'Data', 'Web'] as const
 type Filter = (typeof FILTERS)[number]
 
 const CATEGORY_GRADIENT: Record<Category, string> = {
   'AI/ML': 'from-blue-600 to-purple-600',
   Data: 'from-cyan-500 to-teal-500',
   Web: 'from-indigo-600 to-blue-500',
-  Marketing: 'from-emerald-500 to-green-500',
 }
 
 export default function Portfolio() {
@@ -121,13 +84,13 @@ export default function Portfolio() {
       <div className="mx-auto max-w-[1280px] px-6">
         <ScrollReveal className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ava-cyan">
-            Portfolio Kami
+            Portfolio
           </span>
           <h2 className="mt-3 text-[30px] font-bold leading-tight text-ava-text sm:text-[36px] lg:text-[40px]">
-            Project yang Sudah Kami Build
+            Project pilihan
           </h2>
           <p className="mt-4 text-[16px] text-ava-muted sm:text-[18px]">
-            19 production-grade projects dengan live demo. Bukti execution kami.
+            Satu sistem yang dipakai perusahaan, dan beberapa proyek belajar.
           </p>
         </ScrollReveal>
 
@@ -189,12 +152,12 @@ export default function Portfolio() {
                 </div>
                 <div className="mt-5 pt-2">
                   <a
-                    href={p.demoUrl ?? p.repoUrl}
+                    href={p.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[13px] font-medium text-ava-blue transition-colors hover:text-ava-cyan"
                   >
-                    {p.demoUrl ? 'Live Demo' : 'GitHub'}
+                    GitHub
                     <ArrowRight size={14} />
                   </a>
                 </div>
@@ -211,7 +174,7 @@ export default function Portfolio() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-ava-border px-6 py-3 text-sm font-medium text-ava-text transition-all hover:border-ava-blue hover:text-ava-blue"
           >
-            Lihat Semua 19+ Project di GitHub
+            Lihat semua project di GitHub
             <ArrowRight size={16} />
           </a>
         </div>

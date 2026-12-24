@@ -5,9 +5,9 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
-  title: 'AVA.Group — Built by Students. Powered by AI.',
+  title: 'AVA.Group — Avatar Putra Sigit',
   description:
-    'Student-led AI & Technology Collective. Solusi AI, website, dan digital marketing untuk UMKM dan corporate Indonesia.',
+    'Sistem bisnis, website, dan otomasi yang dibangun Avatar Putra Sigit bersama Claude dan GPT.',
   keywords: [
     'AVA.Group',
     'AI',
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Avatar Putra Sigit' }],
   openGraph: {
-    title: 'AVA.Group — Built by Students. Powered by AI.',
+    title: 'AVA.Group — Avatar Putra Sigit',
     description:
-      'Student-led AI & Technology Collective. 19 projects built, 1 enterprise client served.',
+      'Sistem bisnis, website, dan otomasi yang dibangun bersama Claude dan GPT.',
     type: 'website',
   },
 }

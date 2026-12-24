@@ -9,7 +9,6 @@ const LINKS = [
   { label: 'Tentang', href: '#about' },
   { label: 'Layanan', href: '#services' },
   { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Mitra', href: '#partners' },
   { label: 'Kontak', href: '#contact' },
 ]
 

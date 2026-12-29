@@ -1,16 +1,33 @@
 import type { Metadata } from 'next'
-import { Instrument_Sans, Kalam } from 'next/font/google'
+import {
+  Covered_By_Your_Grace,
+  Darker_Grotesque,
+  Handjet,
+  Host_Grotesk,
+} from 'next/font/google'
 import './globals.css'
 
-const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans' })
-const hand = Kalam({
+// Handwriting stands for people, pixels stand for the system.
+const sans = Host_Grotesk({ subsets: ['latin'], variable: '--font-sans' })
+const display = Darker_Grotesque({
+  subsets: ['latin'],
+  weight: '800',
+  variable: '--font-display',
+})
+const hand = Covered_By_Your_Grace({
   subsets: ['latin'],
   weight: '400',
   variable: '--font-hand',
 })
+const system = Handjet({
+  subsets: ['latin'],
+  weight: '700',
+  variable: '--font-system',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ava-group.vercel.app'),
+  alternates: { canonical: '/' },
   title: 'AVA.Group — Avatar Putra Sigit',
   description:
     'Pahami orangnya, baru bangun sistemnya. Studio pribadi Avatar Putra Sigit.',
@@ -40,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id" className={`${sans.variable} ${hand.variable}`}>
+    <html lang="id" className={`${sans.variable} ${display.variable} ${hand.variable} ${system.variable}`}>
       <body className="bg-ava-paper font-sans text-ava-text antialiased">
         {children}
       </body>

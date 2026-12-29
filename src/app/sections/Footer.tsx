@@ -17,7 +17,7 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ava-border pb-8 pt-16 text-[14px] leading-6">
+    <footer className="border-t border-ava-border pb-8 pt-16 text-[15px] leading-6">
       <div className="mx-auto max-w-[1280px] px-6">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
@@ -63,7 +63,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-ava-border pt-6 text-[13px] leading-5 text-ava-subtle md:flex-row md:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-ava-border pt-6 text-[14px] leading-5 text-ava-subtle md:flex-row md:justify-between">
           <p>© 2026 Avatar Putra Sigit</p>
           <p>Jakarta, Indonesia</p>
           <p>Dibangun bersama Claude dan GPT</p>

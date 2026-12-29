@@ -21,15 +21,15 @@ html {
 
 @layer components {
   .section-label {
-    @apply text-[14px] leading-5 text-ava-subtle;
+    @apply font-hand text-[26px] leading-7 text-ava-blue;
   }
 
   .section-title {
-    @apply mt-2 text-balance text-[32px] font-medium leading-[1.12] tracking-[-0.01em] text-ava-text sm:text-[40px] sm:tracking-[-0.02em];
+    @apply mt-1 text-balance font-display text-[52px] font-extrabold leading-[0.88] tracking-[-0.03em] text-ava-text sm:text-[72px];
   }
 
   .section-intro {
-    @apply mt-4 text-[16px] leading-7 text-ava-muted sm:text-[18px];
+    @apply mt-5 text-[17px] leading-7 text-ava-muted sm:text-[19px] sm:leading-8;
   }
 
   .btn {

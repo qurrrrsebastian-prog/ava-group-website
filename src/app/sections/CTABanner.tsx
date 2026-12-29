@@ -3,7 +3,7 @@ export default function CTABanner() {
     <section className="bg-ava-navy py-16 text-ava-card sm:py-20">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <h2 className="text-[32px] font-medium leading-[1.12] tracking-[-0.01em] sm:text-[48px] sm:tracking-[-0.02em]">
+          <h2 className="font-display text-[56px] font-extrabold leading-[0.88] tracking-[-0.03em] sm:text-[88px]">
             Punya ide project?
           </h2>
           <p className="mt-4 max-w-xl text-[16px] leading-7 text-ava-card/80 sm:text-[18px]">

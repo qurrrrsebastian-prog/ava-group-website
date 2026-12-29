@@ -1,50 +1,73 @@
-const MILESTONES = [
-  { date: 'Maret 2026', title: 'AVA.Group dimulai' },
-  { date: 'Juni 2026', title: 'Proyek belajar data dan AI' },
-  { date: 'Juli 2026', title: 'ERP perusahaan distribusi mulai dipakai' },
+const EXPERIENCE = [
+  {
+    period: 'Desember 2026 sampai sekarang',
+    role: 'Business Systems Analyst',
+    place: 'PT Weleri Bersaudara Semesta (WBS), paruh waktu',
+    desc: 'Menyiapkan laporan dan dashboard untuk direksi, sambil tetap memimpin pengembangan ERP perusahaan.',
+  },
+  {
+    period: 'Juli sampai Desember 2026',
+    role: 'IT & Digital Transformation',
+    place: 'PT Weleri Bersaudara Semesta (WBS), paruh waktu',
+    desc: 'Menangani ERP stok, penjualan, dan keuangan, serta mendampingi tim pindah dari spreadsheet.',
+  },
+  {
+    period: 'April 2026 sampai sekarang',
+    role: 'Head of Business & Growth',
+    place: 'PT Ratu Karmel Rope Access Indonesia (RKARI), paruh waktu',
+    desc: 'Menyusun estimasi biaya proyek, laporan kas dan anggaran, serta mengelola Google Ads dan situs perusahaan.',
+  },
+  {
+    period: 'Maret 2026 sampai sekarang',
+    role: 'AVA.Group',
+    place: 'Studio pribadi',
+    desc: 'Dimulai sebagai inisiatif mahasiswa. Sekarang saya menjalankannya sendiri.',
+  },
+  {
+    period: '2025 sampai sekarang',
+    role: 'S1 Sistem Informasi',
+    place: 'Universitas Budi Luhur, Jakarta',
+    desc: 'Proyek kuliah mencakup UI/UX, pemrograman web, dan machine learning dasar.',
+  },
 ]
 
 export default function About() {
   return (
-    <section id="about" className="border-t border-ava-border py-20 lg:py-24">
-      <div className="mx-auto grid max-w-[1280px] gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <p className="section-label">Tentang saya</p>
-          <h2 className="section-title">Saya mengarahkan, AI mempercepat</h2>
-          <p className="section-intro max-w-[480px]">
-            Mahasiswa Sistem Informasi di Jakarta yang membangun sistem untuk
-            bisnis.
-          </p>
-        </div>
-
-        <div>
-          <div className="space-y-5 text-[16px] leading-7 text-ava-muted">
-            <p>
-              AVA.Group dimulai pada Maret 2026 sebagai inisiatif mahasiswa.
-              Sekarang saya menjalankannya sendiri.
-            </p>
-            <p>
-              Pekerjaan utama saya adalah ERP untuk distributor alat kesehatan.
-              Tim gudang, sales, dan keuangan memakainya setiap hari.
-            </p>
-            <p>
-              Claude Code menulis sebagian besar kode, dan GPT menjadi
-              pembanding. Bagian saya adalah memahami masalahnya, menetapkan
-              aturan, dan memeriksa hasilnya.
+    <section className="border-t border-ava-border py-20 lg:py-28">
+      <div className="mx-auto max-w-[1280px] px-6">
+        <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <div>
+            <p className="section-label">Tentang saya</p>
+            <h2 className="section-title">Saya mengarahkan, AI mempercepat</h2>
+            <p className="section-intro max-w-[480px]">
+              Mahasiswa Sistem Informasi di Jakarta yang membangun sistem untuk
+              bisnis.
             </p>
           </div>
 
-          <dl className="mt-10 border-t border-ava-border text-[15px] leading-6">
-            {MILESTONES.map((m) => (
-              <div
-                key={m.date}
-                className="grid grid-cols-[104px_1fr] gap-4 border-b border-ava-border py-3"
+          <ul className="border-t border-ava-border">
+            {EXPERIENCE.map((item) => (
+              <li
+                key={item.role}
+                className="grid gap-x-6 gap-y-2 border-b border-ava-border py-5 sm:grid-cols-[136px_1fr]"
               >
-                <dt className="text-ava-subtle">{m.date}</dt>
-                <dd>{m.title}</dd>
-              </div>
+                <p className="text-[15px] leading-6 text-ava-subtle">
+                  {item.period}
+                </p>
+                <div>
+                  <h3 className="text-[19px] font-semibold leading-6">
+                    {item.role}
+                  </h3>
+                  <p className="mt-1 text-[15px] leading-6 text-ava-subtle">
+                    {item.place}
+                  </p>
+                  <p className="mt-2 text-[16px] leading-7 text-ava-muted">
+                    {item.desc}
+                  </p>
+                </div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </div>
     </section>

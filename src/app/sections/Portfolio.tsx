@@ -1,89 +1,114 @@
-'use client'
-
-import { useState } from 'react'
-import { ArrowRight } from 'lucide-react'
-import ProjectPreview, { type PreviewKind } from '../components/ProjectPreview'
-
-type Category = 'AI/ML' | 'Data' | 'Web'
-
-interface Project {
-  name: string
-  category: Category
-  desc: string
-  tech: string[]
-  repoUrl: string
-  preview: PreviewKind
-}
+import { ArrowUpRight } from 'lucide-react'
+import ProjectPreview, {
+  ErpFlow,
+  type PreviewKind,
+} from '../components/ProjectPreview'
 
 const GITHUB = 'https://github.com/qurrrrsebastian-prog'
+const PORTFOLIO = 'https://qurrrrsebastian-prog.github.io/portofolio-wbs'
 
-const PROJECTS: Project[] = [
-  {
-    name: 'ERP Distributor Alat Kesehatan',
-    category: 'Web',
-    desc: 'Pekerjaan di PT WBS, bukan proyek AVA. Studi kasus sistem stok, penjualan, dan keuangan yang dipakai setiap hari.',
-    tech: ['Laravel', 'Filament', 'MySQL'],
-    repoUrl: `${GITHUB}/wbs-erp-case-study`,
-    preview: 'erp',
-  },
+const ERP_FACTS = [
+  { value: '34', label: 'modul' },
+  { value: '49', label: 'halaman laporan dan alat bantu' },
+  { value: '860+', label: 'tes otomatis' },
+]
+
+const PROJECTS: {
+  name: string
+  desc: string
+  tech: string
+  repo: string
+  preview: PreviewKind
+}[] = [
   {
     name: 'Enterprise RAG with RBAC',
-    category: 'AI/ML',
     desc: 'Tanya jawab dokumen yang jawabannya mengikuti peran pengguna.',
-    tech: ['Python', 'Groq'],
-    repoUrl: `${GITHUB}/enterprise-rag-rbac`,
+    tech: 'Python, Streamlit, Groq',
+    repo: 'enterprise-rag-rbac',
     preview: 'rag',
   },
   {
     name: 'Text-to-SQL Agent',
-    category: 'AI/ML',
     desc: 'Pertanyaan bahasa sehari-hari diubah menjadi kueri SQL.',
-    tech: ['LangChain', 'SQLite'],
-    repoUrl: `${GITHUB}/text-to-sql-agent`,
+    tech: 'Python, LangChain, SQLite',
+    repo: 'text-to-sql-agent',
     preview: 'sql',
   },
   {
     name: 'Multi-Agent Research',
-    category: 'AI/ML',
     desc: 'Agen peneliti, penulis, dan editor yang bekerja berurutan.',
-    tech: ['LangChain', 'Groq'],
-    repoUrl: `${GITHUB}/multi-agent-research`,
+    tech: 'Python, LangChain, Groq',
+    repo: 'multi-agent-research',
     preview: 'agents',
   },
   {
     name: 'Registrasi Seminar',
-    category: 'Web',
     desc: 'Proyek kuliah: pendaftaran, tiket QR, absensi, dan sertifikat.',
-    tech: ['Laravel', 'MySQL'],
-    repoUrl: `${GITHUB}/seminar-laravel`,
+    tech: 'Laravel, MySQL',
+    repo: 'seminar-laravel',
     preview: 'seminar',
   },
   {
     name: 'Jakarta Rental Dashboard',
-    category: 'Data',
     desc: 'Dasbor analisis harga sewa dengan data contoh.',
-    tech: ['Streamlit', 'Plotly'],
-    repoUrl: `${GITHUB}/jakarta-rental-dashboard`,
+    tech: 'Python, Streamlit, Plotly',
+    repo: 'jakarta-rental-dashboard',
     preview: 'rental',
   },
 ]
 
-const FILTERS = ['Semua', 'AI/ML', 'Data', 'Web'] as const
-type Filter = (typeof FILTERS)[number]
+const MORE = [
+  {
+    group: 'Aplikasi AI',
+    items: [
+      ['rag-document-qa', 'Tanya jawab isi dokumen beserta sumbernya'],
+      ['youtube-summarizer', 'Ringkasan video YouTube'],
+      ['lead-qualification-bot', 'Penyortir prospek: panas, hangat, dingin'],
+      ['ai-email-auto-responder', 'Draf balasan email bahasa Indonesia'],
+      ['autonomous-web-research', 'Pencari lowongan yang cocok dengan keahlian'],
+    ],
+  },
+  {
+    group: 'Data, memakai data contoh',
+    items: [
+      ['b2b-customer-segmentation', 'Pengelompokan pelanggan B2B'],
+      ['website-traffic-forecast', 'Prakiraan kunjungan situs'],
+      ['indonesia-data-jobs-analysis', 'Analisis lowongan kerja data'],
+      ['rkari-review-sentiment', 'Sentimen ulasan pelanggan'],
+      ['rope-access-competitor-scraper', 'Perbandingan harga pesaing'],
+      ['jakarta-water-quality-analysis', 'Analisis kualitas air'],
+      ['smart-water-iot-dashboard', 'Dasbor sensor air, simulasi'],
+    ],
+  },
+  {
+    group: 'Bisnis dan kampus',
+    items: [
+      ['google-ads-roi-calculator', 'Kalkulator ROI Google Ads'],
+      ['ad-copy-generator', 'Teks iklan AIDA, PAS, dan 4U'],
+      ['personal-finance-tracker', 'Pencatat keuangan pribadi'],
+      ['pmb-universitas-budi-luhur', 'Penerimaan mahasiswa baru, proyek kuliah'],
+    ],
+  },
+]
+
+const linkClass =
+  'inline-flex items-center gap-1 text-[16px] font-semibold text-ava-blue underline-offset-4 hover:underline'
+
+function OutLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+      {children}
+      <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.75} />
+    </a>
+  )
+}
+
+const featuredTitle =
+  'text-balance font-display text-[44px] font-extrabold leading-[0.9] tracking-[-0.03em] sm:text-[56px]'
 
 export default function Portfolio() {
-  const [filter, setFilter] = useState<Filter>('Semua')
-
-  const filtered =
-    filter === 'Semua'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === filter)
-
-  const featured = filtered.find((p) => p.preview === 'erp')
-  const rest = filtered.filter((p) => p !== featured)
-
   return (
-    <section id="portfolio" className="border-t border-ava-border py-20 lg:py-24">
+    <section id="portfolio" className="border-t border-ava-border py-20 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-6">
         <p className="section-label">Portfolio</p>
         <h2 className="section-title">Project pilihan</h2>
@@ -92,96 +117,143 @@ export default function Portfolio() {
           belajar.
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-1">
-          {FILTERS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-              className={`h-10 rounded-lg px-4 text-[15px] transition-colors duration-150 ${
-                filter === f
-                  ? 'bg-ava-text text-ava-card'
-                  : 'text-ava-muted hover:bg-ava-raised hover:text-ava-text'
-              }`}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
-
-        {featured && (
-          <article className="mt-8 grid overflow-hidden rounded-2xl border border-ava-border bg-ava-card lg:grid-cols-[5fr_7fr]">
-            <div className="order-2 flex flex-col justify-center p-6 sm:p-8 lg:order-1 lg:p-10">
-              <h3 className="text-balance text-[24px] font-medium leading-8 sm:text-[32px] sm:leading-10">
-                {featured.name}
-              </h3>
-              <p className="mt-4 text-[16px] leading-7 text-ava-muted">
-                {featured.desc}
+        <article className="mt-10 overflow-hidden rounded-2xl border border-ava-border bg-ava-card">
+          <div className="grid lg:grid-cols-[5fr_7fr]">
+            <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+              <h3 className={featuredTitle}>ERP Distributor Alat Kesehatan</h3>
+              <p className="mt-5 text-[17px] leading-7 text-ava-muted">
+                Pekerjaan di PT WBS, bukan proyek AVA. Studi kasus sistem stok,
+                penjualan, dan keuangan yang dipakai setiap hari.
               </p>
-              <ProjectMeta project={featured} />
+              <p className="mt-4 text-[15px] leading-6 text-ava-subtle">
+                Laravel, Filament, MySQL
+              </p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                <OutLink href={`${PORTFOLIO}/studi-kasus-wbs.html`}>
+                  Baca studi kasus
+                </OutLink>
+                <OutLink href={`${GITHUB}/wbs-erp-case-study`}>
+                  Detail teknis
+                </OutLink>
+              </div>
             </div>
-            <div className="order-1 lg:order-2">
-              <ProjectPreview kind={featured.preview} />
+            <ErpFlow />
+          </div>
+          <dl className="grid border-t border-ava-border sm:grid-cols-3">
+            {ERP_FACTS.map((fact) => (
+              <div
+                key={fact.label}
+                className="flex items-baseline gap-3 border-b border-ava-border px-6 py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:px-8 sm:last:border-r-0 lg:px-10"
+              >
+                <dt className="order-2 text-[16px] leading-6 text-ava-muted">
+                  {fact.label}
+                </dt>
+                <dd className="font-system text-[52px] leading-none text-ava-blue">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+
+        <article className="mt-6 grid overflow-hidden rounded-2xl border border-ava-border bg-ava-card lg:grid-cols-[7fr_5fr]">
+          <div className="order-2 flex h-[288px] sm:h-[420px] items-start justify-center gap-4 overflow-hidden bg-[#0F6B66] px-6 pt-10 sm:gap-8 lg:order-1">
+            {[
+              ['beranda', 'Beranda PinjamKampus dengan daftar barang sewaan'],
+              ['cek-kondisi', 'Layar cek kondisi barang yang disetujui dua pihak'],
+            ].map(([file, alt], i) => (
+              <img
+                key={file}
+                src={`/pinjamkampus-${file}.webp`}
+                alt={alt}
+                width={560}
+                height={928}
+                loading="lazy"
+                className={`h-auto w-1/2 max-w-[260px] rounded-xl border border-ava-border shadow-sheet ${
+                  i === 1 ? 'mt-12' : ''
+                }`}
+              />
+            ))}
+          </div>
+          <div className="order-1 flex flex-col justify-center p-6 sm:p-8 lg:order-2 lg:p-10">
+            <h3 className={featuredTitle}>PinjamKampus</h3>
+            <p className="mt-5 text-[17px] leading-7 text-ava-muted">
+              Aplikasi sewa barang untuk mahasiswa satu kampus. Proyek kuliah
+              UI/UX bersama tim lima orang, dari riset dan wireframe sampai
+              aplikasi yang tayang.
+            </p>
+            <div className="mt-6">
+              <OutLink href="https://pinjam-kampus.vercel.app">
+                Buka aplikasi
+              </OutLink>
             </div>
-          </article>
-        )}
+          </div>
+        </article>
 
         <div className="mt-6 grid gap-6 md:grid-cols-6">
-          {rest.map((p, i) => (
+          {PROJECTS.map((p, i) => (
             <article
               key={p.name}
-              className={`flex flex-col overflow-hidden rounded-2xl border border-ava-border bg-ava-card ${
-                filter === 'Semua' && i > 1
-                  ? 'md:col-span-3 lg:col-span-2'
-                  : 'md:col-span-3'
-              }`}
+              className={`flex flex-col overflow-hidden rounded-2xl border border-ava-border bg-ava-card md:col-span-3 ${
+                i > 1 ? 'lg:col-span-2' : ''
+              } ${i === 4 ? 'md:col-span-6' : ''}`}
             >
               <ProjectPreview kind={p.preview} />
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-[18px] font-medium leading-6">{p.name}</h3>
-                <p className="mb-auto mt-2 text-[15px] leading-6 text-ava-muted">
+                <h3 className="text-[20px] font-semibold leading-7">{p.name}</h3>
+                <p className="mb-auto mt-2 text-[16px] leading-7 text-ava-muted">
                   {p.desc}
                 </p>
-                <ProjectMeta project={p} />
+                <div className="mt-6 flex items-center justify-between gap-4">
+                  <span className="text-[15px] leading-6 text-ava-subtle">
+                    {p.tech}
+                  </span>
+                  <OutLink href={`${GITHUB}/${p.repo}`}>Kode</OutLink>
+                </div>
               </div>
             </article>
           ))}
         </div>
+        <p className="mt-4 text-[14px] leading-5 text-ava-subtle">
+          Isi pratinjau adalah contoh ilustrasi
+        </p>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[13px] leading-5 text-ava-subtle">
-            Isi pratinjau adalah contoh ilustrasi
-          </p>
-          <a
-            href={GITHUB}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[16px] font-medium text-ava-blue underline-offset-4 hover:underline"
-          >
-            Lihat semua project di GitHub
-            <ArrowRight size={16} strokeWidth={1.5} />
-          </a>
+        <div className="mt-20">
+          <h3 className={featuredTitle}>Proyek belajar lainnya</h3>
+          <div className="mt-8 grid gap-10 lg:grid-cols-3 lg:gap-8">
+            {MORE.map((g) => (
+              <div key={g.group}>
+                <h4 className="font-hand text-[26px] leading-8 text-ava-blue">
+                  {g.group}
+                </h4>
+                <ul className="mt-3 border-t border-ava-border">
+                  {g.items.map(([repo, label]) => (
+                    <li key={repo} className="border-b border-ava-border">
+                      <a
+                        href={`${GITHUB}/${repo}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-h-12 items-center justify-between gap-4 py-2 text-[16px] leading-6 transition-colors duration-150 hover:text-ava-blue"
+                      >
+                        {label}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          size={16}
+                          strokeWidth={1.75}
+                          className="shrink-0 text-ava-subtle"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8">
+            <OutLink href={GITHUB}>Lihat semua project di GitHub</OutLink>
+          </div>
         </div>
       </div>
     </section>
-  )
-}
-
-function ProjectMeta({ project }: { project: Project }) {
-  return (
-    <div className="mt-6 flex items-center justify-between gap-4 text-[14px] leading-5">
-      <span className="text-ava-subtle">{project.tech.join(', ')}</span>
-      <a
-        href={project.repoUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${project.name} di GitHub`}
-        className="inline-flex shrink-0 items-center gap-1 font-medium text-ava-blue underline-offset-4 hover:underline"
-      >
-        GitHub
-        <ArrowRight size={16} strokeWidth={1.5} />
-      </a>
-    </div>
   )
 }

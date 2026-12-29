@@ -46,6 +46,17 @@ const CONTACT_INFO = [
 
 export default function Contact() {
   const [opened, setOpened] = useState(false)
+  const [copyLabel, setCopyLabel] = useState('Salin alamat email')
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('putraavaar@gmail.com')
+      setCopyLabel('Alamat tersalin')
+    } catch {
+      setCopyLabel('Gagal, salin manual di atas')
+    }
+    setTimeout(() => setCopyLabel('Salin alamat email'), 2500)
+  }
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -88,7 +99,7 @@ export default function Contact() {
                   className="mt-0.5 shrink-0 text-ava-subtle"
                 />
                 <div className="min-w-0">
-                  <dt className="text-[13px] leading-5 text-ava-subtle">
+                  <dt className="text-[14px] leading-5 text-ava-subtle">
                     {label}
                   </dt>
                   <dd className="break-words text-[16px] leading-6">
@@ -109,6 +120,11 @@ export default function Contact() {
               </div>
             ))}
           </dl>
+          <button type="button" onClick={copyEmail} className="btn-secondary mt-6">
+            <span aria-live="polite">
+              {copyLabel}
+            </span>
+          </button>
         </div>
 
         <form
@@ -187,9 +203,9 @@ export default function Contact() {
           </button>
           <p
             role="status"
-            className="text-[14px] leading-5 text-ava-muted [&:not(:empty)]:mt-3"
+            className="text-[15px] leading-5 text-ava-muted [&:not(:empty)]:mt-3"
           >
-            {opened && 'Aplikasi email Anda dibuka. Tekan kirim di sana.'}
+            {opened && 'Aplikasi email Anda dibuka. Tekan kirim di sana. Kalau tidak terbuka, salin alamat emailnya.'}
           </p>
         </form>
       </div>
@@ -211,7 +227,7 @@ function Field({
 }) {
   return (
     <label htmlFor={htmlFor} className="block">
-      <span className="mb-2 block text-[14px] leading-5">
+      <span className="mb-2 block text-[15px] leading-5">
         {label}
       </span>
       {children}

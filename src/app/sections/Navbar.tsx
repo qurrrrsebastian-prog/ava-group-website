@@ -62,7 +62,7 @@ export default function Navbar() {
               <a
                 href={link.href}
                 aria-current={active === link.href ? 'true' : undefined}
-                className={`text-[15px] transition-colors duration-150 hover:text-ava-text ${
+                className={`text-[16px] transition-colors duration-150 hover:text-ava-text ${
                   active === link.href ? 'text-ava-text' : 'text-ava-subtle'
                 }`}
               >
@@ -74,7 +74,7 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          className="hidden h-9 items-center rounded-lg bg-ava-text px-4 text-[15px] font-medium text-ava-card transition-colors duration-150 hover:bg-ava-navy md:inline-flex"
+          className="hidden h-9 items-center rounded-lg bg-ava-text px-4 text-[16px] font-medium text-ava-card transition-colors duration-150 hover:bg-ava-navy md:inline-flex"
         >
           Mulai Project
         </a>

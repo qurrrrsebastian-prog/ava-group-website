@@ -1,19 +1,19 @@
 import { ArrowRight, Check, QrCode } from 'lucide-react'
 import { Fragment } from 'react'
 
-export type PreviewKind = 'erp' | 'rag' | 'sql' | 'agents' | 'seminar' | 'rental'
+export type PreviewKind = 'rag' | 'sql' | 'agents' | 'seminar' | 'rental'
 
 const frame =
-  'flex h-48 flex-col justify-center border-b border-ava-border bg-ava-raised px-6 text-[14px] leading-5'
+  'flex h-48 flex-col justify-center border-b border-ava-border bg-ava-raised px-6 text-[15px] leading-5'
 
-function Erp() {
+export function ErpFlow() {
   const steps = [
     { area: 'Penjualan', event: 'Pesanan masker bedah', value: '40 kotak' },
     { area: 'Stok', event: 'Jumlah di gudang berkurang', value: '120 → 80' },
     { area: 'Keuangan', event: 'Tagihan dibuat', value: 'Belum lunas' },
   ]
   return (
-    <div className="flex h-full flex-col justify-center bg-ava-raised p-6 sm:p-8 lg:p-10">
+    <div className="flex h-full flex-col justify-center bg-ava-navy p-6 sm:p-8 lg:p-10">
       <ol>
         {steps.map((s) => (
           <li
@@ -22,18 +22,18 @@ function Erp() {
           >
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-[7px] w-0.5 bg-ava-blue group-first:top-1/2 group-last:bottom-1/2"
+              className="absolute inset-y-0 left-[7px] w-0.5 bg-[#8FB4FF] group-first:top-1/2 group-last:bottom-1/2"
             />
             <span
               aria-hidden="true"
-              className="relative h-4 w-4 shrink-0 rounded-full border-2 border-ava-blue bg-ava-raised"
+              className="relative h-4 w-4 shrink-0 rounded-full border-2 border-[#8FB4FF] bg-ava-navy"
             />
             <div className="flex min-h-16 flex-1 items-center justify-between gap-4 rounded-lg border border-ava-border bg-ava-card px-4 py-3">
               <div>
-                <p className="text-[13px] leading-5 text-ava-subtle">{s.area}</p>
-                <p className="text-[14px] leading-5 sm:text-[15px]">{s.event}</p>
+                <p className="text-[14px] leading-5 text-ava-subtle">{s.area}</p>
+                <p className="text-[15px] leading-5 sm:text-[16px]">{s.event}</p>
               </div>
-              <p className="shrink-0 text-[14px] font-medium tabular-nums sm:text-[15px]">
+              <p className="shrink-0 font-system text-[22px] leading-6 text-ava-blue">
                 {s.value}
               </p>
             </div>
@@ -50,11 +50,11 @@ function Rag() {
       <p className="font-medium">Berapa anggaran gaji tahun ini?</p>
       <dl className="mt-4 space-y-2">
         <div className="flex justify-between gap-4 rounded-md bg-ava-card px-3 py-2">
-          <dt className="text-ava-subtle">Staf</dt>
-          <dd>Tidak punya akses</dd>
+          <dt className="text-ava-subtle">Intern</dt>
+          <dd>Dokumen tertutup</dd>
         </div>
         <div className="flex justify-between gap-4 rounded-md bg-ava-card px-3 py-2">
-          <dt className="text-ava-subtle">Keuangan</dt>
+          <dt className="text-ava-subtle">Admin</dt>
           <dd className="text-ava-blue">Dijawab dari dokumen</dd>
         </div>
       </dl>
@@ -65,9 +65,9 @@ function Rag() {
 function Sql() {
   return (
     <div className={frame}>
-      <p className="font-medium">Siapa lima pembeli terbesar?</p>
-      <pre className="mt-4 overflow-hidden rounded-md bg-ava-card px-3 py-3 font-mono text-[13px] leading-5 text-ava-muted">
-        {'SELECT nama, SUM(total)\nFROM pesanan GROUP BY nama\nORDER BY 2 DESC LIMIT 5'}
+      <p className="font-medium">Siapa lima klien terbesar?</p>
+      <pre className="mt-4 overflow-hidden rounded-md bg-ava-card px-3 py-3 font-mono text-[14px] leading-5 text-ava-muted">
+        {'SELECT company_name\nFROM clients\nORDER BY contract_value DESC LIMIT 5'}
       </pre>
     </div>
   )
@@ -94,7 +94,7 @@ function Agents() {
             )}
             <div className="min-w-0 flex-1 rounded-md bg-ava-card px-3 py-3">
               <p>{a.role}</p>
-              <p className="text-[13px] text-ava-subtle">{a.output}</p>
+              <p className="text-[14px] text-ava-subtle">{a.output}</p>
             </div>
           </Fragment>
         ))}
@@ -155,8 +155,6 @@ function Rental() {
 /** Small illustrative preview of what each project does. */
 export default function ProjectPreview({ kind }: { kind: PreviewKind }) {
   switch (kind) {
-    case 'erp':
-      return <Erp />
     case 'rag':
       return <Rag />
     case 'sql':

@@ -50,10 +50,10 @@ export default function NoteToSystem() {
     <figure>
       <div ref={boxRef} className="relative pr-8">
         <div className="mr-8 rounded-md border border-ava-border bg-ava-card px-5 pb-20 pt-4 shadow-sheet sm:mr-20 sm:px-8">
-          <p className="text-[13px] leading-8 text-ava-subtle">
+          <p className="text-[14px] leading-8 text-ava-subtle">
             Catatan, bagian gudang dan sales
           </p>
-          <div className="ruled font-hand text-[18px] leading-8 text-ava-navy sm:text-[20px]">
+          <div className="ruled font-hand text-[23px] leading-8 text-ava-navy sm:text-[27px]">
             <p>Angka di buku beda dengan di rak.</p>
             <p>
               Sales baru tahu{' '}
@@ -69,10 +69,10 @@ export default function NoteToSystem() {
         </div>
 
         <div className="relative -mt-12 rounded-xl border border-ava-border bg-ava-card shadow-sheet sm:ml-12">
-          <p className="border-b border-ava-border px-4 py-3 text-[14px] font-medium sm:px-5">
+          <p className="border-b border-ava-border px-4 py-2 font-system text-[24px] leading-8 sm:px-5">
             Stok gudang
           </p>
-          <table className="w-full text-[13px] tabular-nums sm:text-[14px]">
+          <table className="w-full text-[14px] tabular-nums sm:text-[15px]">
             <thead className="text-ava-subtle">
               <tr>
                 <th className="py-2 pl-4 text-left font-normal sm:pl-5">Barang</th>
@@ -87,7 +87,7 @@ export default function NoteToSystem() {
                   <td className="pl-4 sm:pl-5">{item.name}</td>
                   <td className="text-right text-ava-muted">{item.shelf}</td>
                   <td className="text-right text-ava-muted">{item.ordered}</td>
-                  <td className="pr-5 text-right font-medium sm:pr-6">
+                  <td className="pr-5 text-right font-system text-[20px] sm:pr-6">
                     {i === 0 ? (
                       <span
                         ref={toRef}
@@ -124,7 +124,7 @@ export default function NoteToSystem() {
           )}
         </svg>
       </div>
-      <figcaption className="mt-4 text-[13px] leading-5 text-ava-subtle sm:ml-12">
+      <figcaption className="mt-4 text-[14px] leading-5 text-ava-subtle sm:ml-12">
         Contoh ilustrasi, bukan data perusahaan
       </figcaption>
     </figure>

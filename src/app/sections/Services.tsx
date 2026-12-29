@@ -23,7 +23,7 @@ const SERVICES = [
 
 export default function Services() {
   return (
-    <section id="services" className="border-t border-ava-border py-20 lg:py-24">
+    <section id="services" className="py-20 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-6">
         <p className="section-label">Layanan</p>
         <h2 className="section-title">Yang bisa saya bantu</h2>
@@ -35,13 +35,13 @@ export default function Services() {
           {SERVICES.map((s) => (
             <li
               key={s.title}
-              className="grid gap-2 border-b border-ava-border py-6 md:grid-cols-[4fr_5fr_3fr] md:items-baseline md:gap-8"
+              className="grid gap-2 border-b border-ava-border py-6 md:grid-cols-[4fr_5fr_3fr] md:items-center md:gap-8"
             >
-              <h3 className="text-[20px] font-medium leading-7 sm:text-[24px]">
+              <h3 className="font-display text-[30px] font-extrabold leading-8 tracking-[-0.02em] sm:text-[36px]">
                 {s.title}
               </h3>
-              <p className="text-[16px] leading-7 text-ava-muted">{s.desc}</p>
-              <p className="text-[14px] leading-6 text-ava-subtle md:text-right">
+              <p className="text-[17px] leading-7 text-ava-muted">{s.desc}</p>
+              <p className="text-[15px] leading-6 text-ava-subtle md:text-right">
                 {s.tools}
               </p>
             </li>

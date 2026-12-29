@@ -14,6 +14,7 @@ export function ErpFlow() {
   ]
   return (
     <div className="flex h-full flex-col justify-center bg-ava-navy p-6 sm:p-8 lg:p-10">
+      <p className="mb-2 text-[15px] leading-6 text-white">Contoh ilustrasi</p>
       <ol>
         {steps.map((s) => (
           <li

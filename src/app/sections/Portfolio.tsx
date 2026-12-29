@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import ProjectPreview, {
   ErpFlow,
   type PreviewKind,
@@ -219,36 +219,52 @@ export default function Portfolio() {
         </p>
 
         <div className="mt-20">
-          <h3 className={featuredTitle}>Proyek belajar lainnya</h3>
-          <div className="mt-8 grid gap-10 lg:grid-cols-3 lg:gap-8">
-            {MORE.map((g) => (
-              <div key={g.group}>
-                <h4 className="font-hand text-[26px] leading-8 text-ava-blue">
-                  {g.group}
-                </h4>
-                <ul className="mt-3 border-t border-ava-border">
-                  {g.items.map(([repo, label]) => (
-                    <li key={repo} className="border-b border-ava-border">
-                      <a
-                        href={`${GITHUB}/${repo}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex min-h-12 items-center justify-between gap-4 py-2 text-[16px] leading-6 transition-colors duration-150 hover:text-ava-blue"
-                      >
-                        {label}
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          size={16}
-                          strokeWidth={1.75}
-                          className="shrink-0 text-ava-subtle"
-                        />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+          <details className="group border-y border-ava-border">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 transition-colors duration-150 hover:text-ava-blue [&::-webkit-details-marker]:hidden">
+              <div>
+                <h3 className={featuredTitle}>Proyek belajar lainnya</h3>
+                <span className="mt-3 block text-[16px] leading-6 text-ava-muted">
+                  {MORE.reduce((n, g) => n + g.items.length, 0)} proyek AI, data,
+                  bisnis, dan kampus
+                </span>
               </div>
-            ))}
-          </div>
+              <ChevronDown
+                aria-hidden="true"
+                size={24}
+                strokeWidth={1.75}
+                className="shrink-0 text-ava-blue transition-transform duration-150 group-open:rotate-180"
+              />
+            </summary>
+            <div className="grid pb-10 pt-2 gap-10 lg:grid-cols-3 lg:gap-8">
+              {MORE.map((g) => (
+                <div key={g.group}>
+                  <h4 className="font-hand text-[26px] leading-8 text-ava-blue">
+                    {g.group}
+                  </h4>
+                  <ul className="mt-3 border-t border-ava-border">
+                    {g.items.map(([repo, label]) => (
+                      <li key={repo} className="border-b border-ava-border">
+                        <a
+                          href={`${GITHUB}/${repo}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex min-h-12 items-center justify-between gap-4 py-2 text-[16px] leading-6 transition-colors duration-150 hover:text-ava-blue"
+                        >
+                          {label}
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            size={16}
+                            strokeWidth={1.75}
+                            className="shrink-0 text-ava-subtle"
+                          />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
           <div className="mt-8">
             <OutLink href={GITHUB}>Lihat semua project di GitHub</OutLink>
           </div>

@@ -1,7 +1,7 @@
 const EXPERIENCE = [
   {
     period: 'Desember 2026 sampai sekarang',
-    role: 'Business Systems Analyst',
+    role: 'Business Systems Analyst (Analis Direksi & IT)',
     place: 'PT Weleri Bersaudara Semesta (WBS), paruh waktu',
     desc: 'Menyiapkan laporan dan dashboard untuk direksi, sambil tetap memimpin pengembangan ERP perusahaan.',
   },
@@ -9,19 +9,19 @@ const EXPERIENCE = [
     period: 'Juli sampai Desember 2026',
     role: 'IT & Digital Transformation',
     place: 'PT Weleri Bersaudara Semesta (WBS), paruh waktu',
-    desc: 'Menangani ERP stok, penjualan, dan keuangan, serta mendampingi tim pindah dari spreadsheet.',
+    desc: 'Memimpin ERP yang menyatukan stok, penjualan, dan keuangan. Dipakai sejak Juli 2026 dan menjadi catatan utama perusahaan sejak September.',
   },
   {
     period: 'April 2026 sampai sekarang',
     role: 'Head of Business & Growth',
     place: 'PT Ratu Karmel Rope Access Indonesia (RKARI), paruh waktu',
-    desc: 'Menyusun estimasi biaya proyek, laporan kas dan anggaran, serta mengelola Google Ads dan situs perusahaan.',
+    desc: 'Mengurus pengembangan bisnis, estimasi biaya, dan harga penawaran untuk disetujui pemilik. Juga menyusun laporan kas dan anggaran proyek, serta mengelola Google Ads dan situs perusahaan.',
   },
   {
     period: 'Maret 2026 sampai sekarang',
-    role: 'AVA.Group',
-    place: 'Studio pribadi',
-    desc: 'Dimulai sebagai inisiatif mahasiswa. Sekarang saya menjalankannya sendiri.',
+    role: 'Founder',
+    place: 'AVA.Group, studio pribadi',
+    desc: 'Dimulai sebagai inisiatif mahasiswa. Sekarang saya menjalankannya sendiri, untuk mengubah masalah kerja sehari-hari menjadi sistem yang bisa dipakai.',
   },
   {
     period: '2025 sampai sekarang',
@@ -40,8 +40,8 @@ export default function About() {
             <p className="section-label">Tentang saya</p>
             <h2 className="section-title">Saya mengarahkan, AI mempercepat</h2>
             <p className="section-intro max-w-[480px]">
-              Mahasiswa Sistem Informasi di Jakarta yang membangun sistem untuk
-              bisnis.
+              Mahasiswa Sistem Informasi di Jakarta. Saya bekerja paruh waktu di
+              PT WBS dan PT RKARI, sambil menjalankan AVA sendiri.
             </p>
           </div>
 

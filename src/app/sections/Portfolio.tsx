@@ -190,7 +190,7 @@ export default function Portfolio() {
           </div>
         </article>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-6">
+        <div className="mt-6 grid gap-4 md:grid-cols-6 md:gap-6">
           {PROJECTS.map((p, i) => (
             <article
               key={p.name}
@@ -198,13 +198,15 @@ export default function Portfolio() {
                 i > 1 ? 'lg:col-span-2' : ''
               } ${i === 4 ? 'md:col-span-6' : ''}`}
             >
-              <ProjectPreview kind={p.preview} />
+              <div className="hidden md:block">
+                <ProjectPreview kind={p.preview} />
+              </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-[20px] font-semibold leading-7">{p.name}</h3>
                 <p className="mb-auto mt-2 text-[16px] leading-7 text-ava-muted">
                   {p.desc}
                 </p>
-                <div className="mt-6 flex items-center justify-between gap-4">
+                <div className="mt-4 flex items-center justify-between gap-4 md:mt-6">
                   <span className="text-[15px] leading-6 text-ava-subtle">
                     {p.tech}
                   </span>
@@ -214,7 +216,7 @@ export default function Portfolio() {
             </article>
           ))}
         </div>
-        <p className="mt-4 text-[14px] leading-5 text-ava-subtle">
+        <p className="mt-4 hidden text-[14px] leading-5 text-ava-subtle md:block">
           Isi pratinjau adalah contoh ilustrasi
         </p>
 

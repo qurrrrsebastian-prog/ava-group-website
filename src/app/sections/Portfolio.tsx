@@ -21,7 +21,7 @@ const PROJECTS: Project[] = [
   {
     name: 'ERP Distributor Alat Kesehatan',
     category: 'Web',
-    desc: 'Studi kasus sistem stok, penjualan, dan keuangan yang dipakai setiap hari.',
+    desc: 'Pekerjaan di PT WBS, bukan proyek AVA. Studi kasus sistem stok, penjualan, dan keuangan yang dipakai setiap hari.',
     tech: ['Laravel', 'Filament', 'MySQL'],
     repoUrl: `${GITHUB}/wbs-erp-case-study`,
   },
@@ -90,7 +90,8 @@ export default function Portfolio() {
             Project pilihan
           </h2>
           <p className="mt-4 text-[16px] text-ava-muted sm:text-[18px]">
-            Satu sistem yang dipakai perusahaan, dan beberapa proyek belajar.
+            Satu sistem dari pekerjaan saya di PT WBS, dan beberapa proyek
+            belajar.
           </p>
         </ScrollReveal>
 

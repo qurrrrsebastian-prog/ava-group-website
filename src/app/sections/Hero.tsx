@@ -73,13 +73,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
-            className="mt-6 text-[34px] font-extrabold leading-[1.1] text-ava-text sm:text-[48px] md:text-[56px] lg:text-[64px]"
+            className="mt-6 text-[34px] font-extrabold leading-[1.1] text-ava-text sm:text-[48px] lg:text-[56px]"
           >
-            Satu orang.
-            <br />
-            Dipercepat{' '}
+            Pahami orangnya, baru bangun{' '}
             <span className="bg-gradient-to-r from-ava-blue to-ava-cyan bg-clip-text text-transparent">
-              AI
+              sistemnya
             </span>
             .
           </motion.h1>
@@ -90,8 +88,9 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: EASE, delay: 0.2 }}
             className="mt-6 max-w-[520px] text-[16px] leading-relaxed text-ava-muted sm:text-[18px]"
           >
-            Saya mempelajari cara kerja bisnis Anda, menyusun aturannya, lalu
-            membangun sistemnya bersama Claude dan GPT.
+            AVA adalah studio pribadi Avatar Putra Sigit. Saya mulai dari
+            mendengar orang yang mengalami masalahnya, lalu membangun sistemnya
+            bersama Claude dan GPT.
           </motion.p>
 
           <motion.div

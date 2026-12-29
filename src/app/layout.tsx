@@ -1,10 +1,16 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Instrument_Sans, Kalam } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans' })
+const hand = Kalam({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-hand',
+})
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ava-group.vercel.app'),
   title: 'AVA.Group — Avatar Putra Sigit',
   description:
     'Pahami orangnya, baru bangun sistemnya. Studio pribadi Avatar Putra Sigit.',
@@ -22,7 +28,10 @@ export const metadata: Metadata = {
     description:
       'Pahami orangnya, baru bangun sistemnya. Studio pribadi Avatar Putra Sigit.',
     type: 'website',
+    locale: 'id_ID',
+    url: '/',
   },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({
@@ -31,10 +40,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id" className={`scroll-smooth ${inter.variable}`}>
-      <body
-        className={`${inter.className} bg-ava-dark text-ava-text antialiased`}
-      >
+    <html lang="id" className={`${sans.variable} ${hand.variable}`}>
+      <body className="bg-ava-paper font-sans text-ava-text antialiased">
         {children}
       </body>
     </html>

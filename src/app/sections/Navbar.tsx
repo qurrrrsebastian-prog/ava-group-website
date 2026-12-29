@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
 
 const LINKS = [
   { label: 'Beranda', href: '#home' },
@@ -42,28 +41,29 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 h-[72px] border-b transition-colors duration-300 ${
-        scrolled
-          ? 'border-ava-border/30 bg-ava-dark/80 backdrop-blur-xl'
-          : 'border-transparent bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-ava-paper transition-colors duration-150 ${
+        scrolled || open ? 'border-ava-border' : 'border-transparent'
       }`}
     >
-      <nav className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-6">
-        {/* Left: logo */}
-        <a href="#home" aria-label="AVA.Group" className="flex items-center">
-          <img src="/logo-putih.png" alt="AVA.Group" className="h-9 w-auto" />
+      <nav className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6">
+        <a href="#home" aria-label="AVA.Group">
+          <img
+            src="/logo-ava.png"
+            alt="AVA.Group"
+            width={57}
+            height={20}
+            className="h-5 w-auto"
+          />
         </a>
 
-        {/* Center: desktop links */}
         <ul className="hidden items-center gap-8 md:flex">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className={`text-[15px] font-medium transition-colors duration-300 ${
-                  active === link.href
-                    ? 'text-ava-blue'
-                    : 'text-ava-muted hover:text-ava-blue'
+                aria-current={active === link.href ? 'true' : undefined}
+                className={`text-[15px] transition-colors duration-150 hover:text-ava-text ${
+                  active === link.href ? 'text-ava-text' : 'text-ava-subtle'
                 }`}
               >
                 {link.label}
@@ -72,70 +72,52 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Right: CTA + hamburger */}
-        <div className="flex items-center gap-3">
+        <a
+          href="#contact"
+          className="hidden h-9 items-center rounded-lg bg-ava-text px-4 text-[15px] font-medium text-ava-card transition-colors duration-150 hover:bg-ava-navy md:inline-flex"
+        >
+          Mulai Project
+        </a>
+
+        <button
+          type="button"
+          className="-mr-3 flex h-11 w-11 items-center justify-center md:hidden"
+          aria-label={open ? 'Tutup menu' : 'Buka menu'}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? (
+            <X size={24} strokeWidth={1.5} />
+          ) : (
+            <Menu size={24} strokeWidth={1.5} />
+          )}
+        </button>
+      </nav>
+
+      {open && (
+        <div className="border-t border-ava-border px-6 pb-6 pt-2 md:hidden">
+          <ul>
+            {LINKS.map((link) => (
+              <li key={link.href} className="border-b border-ava-border">
+                <a
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="flex h-12 items-center text-[16px]"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <a
             href="#contact"
-            className="hidden rounded-full bg-ava-blue px-6 py-3 text-[15px] font-semibold text-white transition-all hover:bg-blue-400 sm:inline-block"
+            onClick={() => setOpen(false)}
+            className="btn-primary mt-6 w-full"
           >
             Mulai Project
           </a>
-          <button
-            className="text-ava-text md:hidden"
-            aria-label="Toggle menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={26} /> : <Menu size={26} />}
-          </button>
         </div>
-      </nav>
-
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-0 top-[72px] z-40 md:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div
-              className="absolute inset-0 bg-black/50"
-              onClick={() => setOpen(false)}
-            />
-            <motion.div
-              className="absolute right-0 top-0 h-[calc(100vh-72px)] w-72 border-l border-ava-border/40 bg-ava-dark/95 p-6 backdrop-blur-xl"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'tween', duration: 0.3 }}
-            >
-              <ul className="flex flex-col gap-5">
-                {LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      className="text-lg font-medium text-ava-muted transition-colors hover:text-ava-blue"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <a
-                    href="#contact"
-                    onClick={() => setOpen(false)}
-                    className="mt-2 inline-block rounded-full bg-ava-blue px-6 py-3 text-center font-semibold text-white"
-                  >
-                    Mulai Project
-                  </a>
-                </li>
-              </ul>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      )}
     </header>
   )
 }

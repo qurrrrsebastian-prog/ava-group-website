@@ -1,8 +1,4 @@
-'use client'
-
-import { ExternalLink, Github, Linkedin, Mail } from 'lucide-react'
-
-const QUICK_LINKS = [
+const PAGE_LINKS = [
   { label: 'Beranda', href: '#home' },
   { label: 'Tentang', href: '#about' },
   { label: 'Layanan', href: '#services' },
@@ -11,47 +7,36 @@ const QUICK_LINKS = [
 ]
 
 const SOCIALS = [
-  {
-    label: 'LinkedIn',
-    href: 'https://linkedin.com/in/avatarputrasigit',
-    icon: Linkedin,
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/qurrrrsebastian-prog',
-    icon: Github,
-  },
-  { label: 'Email', href: 'mailto:putraavaar@gmail.com', icon: Mail },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/avatarputrasigit' },
+  { label: 'GitHub', href: 'https://github.com/qurrrrsebastian-prog' },
+  { label: 'Email', href: 'mailto:putraavaar@gmail.com' },
 ]
+
+const linkClass =
+  'text-ava-muted underline-offset-4 transition-colors duration-150 hover:text-ava-blue hover:underline'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ava-border bg-ava-navy pb-8 pt-16">
+    <footer className="border-t border-ava-border pb-8 pt-16 text-[14px] leading-6">
       <div className="mx-auto max-w-[1280px] px-6">
-        {/* Row 1 */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
-          <div>
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-1">
             <img
-              src="/logo-putih.png"
+              src="/logo-ava.png"
               alt="AVA.Group"
-              className="h-8 w-auto"
+              width={68}
+              height={24}
+              className="h-6 w-auto"
             />
-            <p className="mt-4 max-w-xs text-sm text-ava-muted">
-              Avatar Putra Sigit
-            </p>
+            <p className="mt-4 text-ava-muted">Avatar Putra Sigit</p>
           </div>
 
-          <div className="md:text-center">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-ava-subtle">
-              Quick Links
-            </h4>
-            <ul className="mt-4 flex flex-col gap-2 md:items-center">
-              {QUICK_LINKS.map((l) => (
+          <div>
+            <h2 className="text-ava-subtle">Halaman</h2>
+            <ul className="mt-3 space-y-2">
+              {PAGE_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="text-sm text-ava-muted transition-colors hover:text-ava-blue"
-                  >
+                  <a href={l.href} className={linkClass}>
                     {l.label}
                   </a>
                 </li>
@@ -59,46 +44,29 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:text-right">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-ava-subtle">
-              Connect
-            </h4>
-            <ul className="mt-4 flex flex-col gap-2 md:items-end">
-              {SOCIALS.map((s) => {
-                const Icon = s.icon
-                return (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-ava-muted transition-colors hover:text-ava-blue"
-                    >
-                      <Icon size={15} />
-                      {s.label}
-                      <ExternalLink size={12} />
-                    </a>
-                  </li>
-                )
-              })}
+          <div>
+            <h2 className="text-ava-subtle">Terhubung</h2>
+            <ul className="mt-3 space-y-2">
+              {SOCIALS.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target={s.href.startsWith('http') ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="my-6 border-t border-ava-border" />
-
-        {/* Row 3 */}
-        <div className="flex flex-col items-center justify-between gap-3 text-center md:flex-row md:text-left">
-          <p className="text-[13px] text-ava-subtle">
-            © 2026 Avatar Putra Sigit
-          </p>
-          <p className="text-[13px] text-ava-subtle">
-            Jakarta, Indonesia
-          </p>
-          <p className="text-[13px] text-ava-blue">
-            Dibangun bersama Claude dan GPT.
-          </p>
+        <div className="mt-12 flex flex-col gap-2 border-t border-ava-border pt-6 text-[13px] leading-5 text-ava-subtle md:flex-row md:justify-between">
+          <p>© 2026 Avatar Putra Sigit</p>
+          <p>Jakarta, Indonesia</p>
+          <p>Dibangun bersama Claude dan GPT</p>
         </div>
       </div>
     </footer>

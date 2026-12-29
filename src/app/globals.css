@@ -2,117 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --ava-navy: #0a2540;
-  --ava-blue: #3b82f6;
-  --ava-cyan: #06b6d4;
-  --ava-dark: #0f172a;
-  --ava-card: #1e293b;
-  --ava-border: #334155;
-  --ava-muted: #94a3b8;
-}
-
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: var(--ava-dark);
-  color: #e2e8f0;
-}
+@layer base {
+  :focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
 
-/* Custom cursor hide on desktop */
-@media (hover: hover) and (pointer: fine) {
-  body.custom-cursor-active,
-  body.custom-cursor-active * {
-    cursor: none !important;
+  ::selection {
+    background: #1d4ed8;
+    color: #fdfcf8;
   }
 }
 
-/* Gradient text utility */
-.gradient-text {
-  background: linear-gradient(135deg, #3b82f6, #06b6d4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Glassmorphism */
-.glass {
-  background: rgba(30, 41, 59, 0.5);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* Subtle grid pattern overlay for hero */
-.grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Glow animations */
-@keyframes glow-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+@layer components {
+  .section-label {
+    @apply text-[14px] leading-5 text-ava-subtle;
   }
-  50% {
-    box-shadow: 0 0 60px rgba(59, 130, 246, 0.6);
+
+  .section-title {
+    @apply mt-2 text-balance text-[32px] font-medium leading-[1.12] tracking-[-0.01em] text-ava-text sm:text-[40px] sm:tracking-[-0.02em];
+  }
+
+  .section-intro {
+    @apply mt-4 text-[16px] leading-7 text-ava-muted sm:text-[18px];
+  }
+
+  .btn {
+    @apply inline-flex h-12 items-center justify-center rounded-lg px-5 text-[16px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply btn bg-ava-blue text-white hover:bg-[#1A43BC];
+  }
+
+  .btn-secondary {
+    @apply btn border border-ava-border bg-ava-card text-ava-text hover:bg-ava-raised;
   }
 }
 
-.animate-glow-pulse {
-  animation: glow-pulse 2s ease-in-out infinite;
+/* Ruled notebook paper. Line height of the handwriting matches the 32px rules. */
+.ruled {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 31px,
+    rgba(29, 78, 216, 0.14) 31px
+  );
+  background-size: 100% 32px;
 }
 
-/* Mesh gradient animation for CTA */
-@keyframes mesh-move {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(30px, -30px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-}
-
-.animate-mesh {
-  animation: mesh-move 12s ease-in-out infinite;
-}
-
-/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--ava-dark);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--ava-border);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--ava-muted);
 }

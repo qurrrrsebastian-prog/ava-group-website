@@ -6,7 +6,7 @@ Website for AVA.Group, run by Avatar Putra Sigit in Jakarta. Built with Claude C
 
 ## Stack
 
-Next.js 14 (App Router) · TypeScript · Tailwind CSS · Three.js with React Three Fiber · Framer Motion
+Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Then open http://localhost:3000. Use `npm run build` for a production build.
 
 - `src/app/page.tsx`: page composition
 - `src/app/sections/`: page sections
-- `src/app/components/`: shared and 3D components
+- `src/app/components/`: shared components
 - `src/app/hooks/`: React hooks
 - `public/`: logos
 

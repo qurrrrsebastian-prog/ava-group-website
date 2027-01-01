@@ -190,6 +190,32 @@ export default function Portfolio() {
           </div>
         </article>
 
+        <article className="mt-6 grid overflow-hidden rounded-2xl border border-ava-border bg-ava-card lg:grid-cols-[5fr_7fr]">
+          <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+            <h3 className={featuredTitle}>Pemeriksa APD dari Foto</h3>
+            <p className="mt-5 text-[17px] leading-7 text-ava-muted">
+              Prototipe untuk membantu pengawas proyek menemukan pekerja yang
+              alat pelindungnya perlu dicek. AI menandai foto, pengawas
+              mengoreksi, lalu laporannya bisa diunduh. Proyek kuliah, tim dua
+              orang.
+            </p>
+            <p className="mt-4 text-[15px] leading-6 text-ava-subtle">
+              Python, Streamlit, YOLO26n
+            </p>
+            <div className="mt-6">
+              <OutLink href="https://youtu.be/xwQHMrYwb60">Tonton demo</OutLink>
+            </div>
+          </div>
+          <img
+            src="/pemeriksa-apd.webp"
+            alt="Ilustrasi lima pekerja, satu yang tidak memakai helm diberi tanda cek dulu"
+            width={1440}
+            height={810}
+            loading="lazy"
+            className="h-[288px] w-full object-cover object-[68%_50%] sm:h-[420px] lg:h-full"
+          />
+        </article>
+
         <div className="mt-6 grid gap-4 md:grid-cols-6 md:gap-6">
           {PROJECTS.map((p, i) => (
             <article
